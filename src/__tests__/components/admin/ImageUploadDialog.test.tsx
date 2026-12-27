@@ -22,7 +22,7 @@ vi.mock("@/i18n/I18nProvider", () => ({
 // cropper never fires onComplete on its own; the button stands in for dragging
 // a crop out. The crop maths itself is covered in upload-client.test.ts.
 vi.mock("react-image-crop", () => ({
-  default: ({
+  ReactCrop: ({
     children,
     onChange,
     onComplete,
