@@ -289,7 +289,7 @@ backfills go inside the generated file or via `drizzle-kit generate --custom`.
   `__root` and the pathless layout on the way down. Read the header comment
   before writing one: six `vi.mock` calls are load-bearing (they cannot live
   in the helper — factories are hoisted per file), and `beforeAll(warmRouteTree,
-60_000)` keeps the tree import out of the first test's 5s timeout.
+  60_000)` keeps the tree import out of the first test's 5s timeout.
 - The two layouts' palette closures ARE covered now
   (`__tests__/routes/layout-palettes.test.tsx`); the note here used to say the
   fake-timer flow deadlocked against the palette's async open. It does — if the
