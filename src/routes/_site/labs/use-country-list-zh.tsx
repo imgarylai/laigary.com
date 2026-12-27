@@ -20,7 +20,7 @@ type SortBy = (typeof SORTS)[number]["value"];
 
 const TOP_LIST = ["TW", "US", "JP"];
 
-// The hook returns all 244 countries when the query is empty, and every one of
+// The hook returns all 249 countries when the query is empty, and every one of
 // them would be server-rendered into the document (~175 KB of markup) for a box
 // that shows eight rows at a time. Cap what is painted and say so — narrowing by
 // typing is the feature being demoed anyway.
@@ -57,7 +57,7 @@ function Page() {
         </p>
         <p>
           這個 hook 讓中文清單吃英文查詢 —— 打 <code>united</code> 會同時命中美國與英國，打{" "}
-          <code>jp</code>、<code>日</code>、<code>Japan</code> 都能找到日本。244 個國家，headless，
+          <code>jp</code>、<code>日</code>、<code>Japan</code> 都能找到日本。249 個國家，headless，
           UI 你自己畫。
         </p>
       </LabIntro>
@@ -133,7 +133,7 @@ function Playground() {
           <TmEmpty>{"// 沒有符合的國家。"}</TmEmpty>
         ) : (
           // Capped height rather than paging: the list is a scrolling picker in
-          // real use, and showing 244 rows would bury the options above it.
+          // real use, and showing 249 rows would bury the options above it.
           <div className="max-h-72 overflow-y-auto border border-tm-border">
             {countries.slice(0, RENDER_LIMIT).map((c) => (
               <button

@@ -210,10 +210,10 @@ describe("/labs/use-country-list-zh", () => {
     await renderRoute("/labs/use-country-list-zh");
     await screen.findByText("United States");
 
-    // 244 countries, 40 painted — the notice is what keeps the cap honest
+    // 249 countries, 40 painted — the notice is what keeps the cap honest
     // rather than looking like the list simply ends there.
-    expect(screen.getByText(/244 個結果（顯示前 40 個/)).toBeTruthy();
-    expect(snippet()).toContain("244 個結果");
+    expect(screen.getByText(/249 個結果（顯示前 40 個/)).toBeTruthy();
+    expect(snippet()).toContain("249 個結果");
   });
 });
 
