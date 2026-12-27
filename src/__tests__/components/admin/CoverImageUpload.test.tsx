@@ -20,7 +20,7 @@ vi.mock("@/i18n/I18nProvider", () => ({
 // react-image-crop measures layout, which jsdom does not do; the crop maths
 // itself is covered in upload-client.test.ts.
 vi.mock("react-image-crop", () => ({
-  default: ({
+  ReactCrop: ({
     children,
     crop,
     onChange,

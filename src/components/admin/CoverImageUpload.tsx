@@ -1,6 +1,6 @@
 import { useReducer, useRef } from "react";
 import { ImageIcon, SpinnerIcon, TrashIcon } from "@phosphor-icons/react";
-import ReactCrop, { centerCrop, makeAspectCrop, type Crop, type PixelCrop } from "react-image-crop";
+import { ReactCrop, centerCrop, makeAspectCrop, type Crop, type PixelCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 import {
   Dialog,

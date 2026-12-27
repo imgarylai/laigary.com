@@ -1,7 +1,7 @@
 import { memo, useReducer, useRef } from "react";
 import type { Editor } from "@tiptap/react";
 import { SpinnerIcon, CropIcon } from "@phosphor-icons/react";
-import ReactCrop, { type Crop, type PixelCrop } from "react-image-crop";
+import { ReactCrop, type Crop, type PixelCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 import {
   Dialog,
