@@ -136,8 +136,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # --adopt: if the state store is ever lost (the `alchemy-state-service`
+      # worker was deleted in December 2026), take over the live resources by name
+      # and rebuild the state instead of failing on "already exists".
       - name: alchemy deploy
-        run: pnpm exec alchemy deploy --stage prod
+        run: pnpm exec alchemy deploy --stage prod --adopt
         env:
           CI: "true"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
