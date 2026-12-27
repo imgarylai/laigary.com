@@ -85,7 +85,7 @@ export const CodeBlockCardExtension = CodeBlockLowlight.extend({
       new InputRule({
         find: FENCE_INPUT_RE,
         handler: ({ state, range, match }) => {
-          const [, fence, word, trailing] = match;
+          const [, fence, word] = match;
           const $start = state.doc.resolve(range.from);
           const canReplace = $start
             .node(-1)
@@ -104,16 +104,15 @@ export const CodeBlockCardExtension = CodeBlockLowlight.extend({
           }
 
           // Drop the fence only, so ` ```const ` opens a block containing
-          // `const ` — where the text was headed anyway.
-          const tr = state.tr.delete(range.from, range.from + fence.length);
-          // The triggering character is still pending: ProseMirror inserts it
-          // only when no rule handles the input. Put it back so `const` and
-          // whatever is typed next do not run together — but only when there is
-          // a word to separate it from. After a bare ` ``` ` (or an Enter) the
-          // keystroke merely closed the fence and is not part of the code.
-          if (word.length > 0 && trailing !== "\n") {
-            tr.insertText(trailing, range.from + word.length);
-          }
+          // `const ` — where the text was headed anyway. The triggering
+          // character is already in the document (Tiptap inserts it before
+          // running the rule), which keeps `const` and whatever is typed next
+          // apart. After a bare ` ``` ` it merely closed the fence and is not
+          // part of the code, so it goes too.
+          const tr = state.tr.delete(
+            range.from,
+            word.length > 0 ? range.from + fence.length : range.to,
+          );
           tr.setBlockType(range.from, range.from, this.type, { language: null });
           restoreCaretAfterMount(this.editor);
         },
