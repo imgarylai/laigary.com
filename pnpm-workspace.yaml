@@ -22,3 +22,9 @@ packageExtensions:
   alchemy:
     dependencies:
       undici: ^7.28.0
+# Cloudflare reports a duplicate Access app as `application_already_exists`, but
+# alchemy only matches "already exists" with a space, so `adopt: true` never took
+# over the live /admin app and the deploy died with a 409. Drop this once alchemy
+# matches the underscore form itself.
+patchedDependencies:
+  alchemy@0.94.0: patches/alchemy@0.94.0.patch

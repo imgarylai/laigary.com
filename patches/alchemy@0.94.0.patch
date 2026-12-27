@@ -1,0 +1,130 @@
+diff --git a/lib/cloudflare/access-application.js b/lib/cloudflare/access-application.js
+index 798a5dc855ba3ed5245c03a670d7d2f760201ecb..db48aad964e59180721019880c92478606049bb4 100644
+--- a/lib/cloudflare/access-application.js
++++ b/lib/cloudflare/access-application.js
+@@ -175,7 +175,7 @@ function isAccessDuplicateNameError(err) {
+         isCloudflareApiError(err, { status: 400 })) {
+         const data = err.errorData;
+         return (Array.isArray(data) &&
+-            data.some((e) => "message" in e && /already exists/i.test(String(e.message))));
++            data.some((e) => "message" in e && /already[ _]exists/i.test(String(e.message))));
+     }
+     return false;
+ }
+diff --git a/lib/cloudflare/access-group.js b/lib/cloudflare/access-group.js
+index 0c94188bd39d69f71201cfc4e0f01e559b1ebada..ef5315daa61c5e6656595198903287d94dca9924 100644
+--- a/lib/cloudflare/access-group.js
++++ b/lib/cloudflare/access-group.js
+@@ -117,7 +117,7 @@ function isAccessDuplicateNameError(err) {
+         isCloudflareApiError(err, { status: 400 })) {
+         const data = err.errorData;
+         return (Array.isArray(data) &&
+-            data.some((e) => "message" in e && /already exists/i.test(String(e.message))));
++            data.some((e) => "message" in e && /already[ _]exists/i.test(String(e.message))));
+     }
+     return false;
+ }
+diff --git a/lib/cloudflare/access-identity-provider.js b/lib/cloudflare/access-identity-provider.js
+index 4d17eeac19633cdeaf6ceb5450d8c60f92cf035c..706b3b1f9d49f1f18f87492f74742b7011a848a7 100644
+--- a/lib/cloudflare/access-identity-provider.js
++++ b/lib/cloudflare/access-identity-provider.js
+@@ -185,7 +185,7 @@ function isAccessDuplicateNameError(err) {
+         isCloudflareApiError(err, { status: 400 })) {
+         const data = err.errorData;
+         return (Array.isArray(data) &&
+-            data.some((e) => "message" in e && /already exists/i.test(String(e.message))));
++            data.some((e) => "message" in e && /already[ _]exists/i.test(String(e.message))));
+     }
+     return false;
+ }
+diff --git a/lib/cloudflare/access-policy.js b/lib/cloudflare/access-policy.js
+index 8ff69328fa34211ba8e083e8f2791e86f3a04167..f532957df87c16cc0a434b41cf9bd07c52a124f9 100644
+--- a/lib/cloudflare/access-policy.js
++++ b/lib/cloudflare/access-policy.js
+@@ -146,7 +146,7 @@ function isAccessDuplicateNameError(err) {
+         isCloudflareApiError(err, { status: 400 })) {
+         const data = err.errorData;
+         return (Array.isArray(data) &&
+-            data.some((e) => "message" in e && /already exists/i.test(String(e.message))));
++            data.some((e) => "message" in e && /already[ _]exists/i.test(String(e.message))));
+     }
+     return false;
+ }
+diff --git a/lib/cloudflare/access-service-token.js b/lib/cloudflare/access-service-token.js
+index 43f329bb0140c9467c8e349d5a5e971e7db60a69..8b6792922411811a1c76360d919b456dbf3eec5c 100644
+--- a/lib/cloudflare/access-service-token.js
++++ b/lib/cloudflare/access-service-token.js
+@@ -89,7 +89,7 @@ function isAccessDuplicateNameError(err) {
+         isCloudflareApiError(err, { status: 400 })) {
+         const data = err.errorData;
+         if (Array.isArray(data) &&
+-            data.some((e) => "message" in e && /already exists/i.test(String(e.message)))) {
++            data.some((e) => "message" in e && /already[ _]exists/i.test(String(e.message)))) {
+             return true;
+         }
+     }
+diff --git a/src/cloudflare/access-application.ts b/src/cloudflare/access-application.ts
+index e92926b4591c5f8c877d1f3be441487fdfb2262c..db8e29050dce04a9190b57b9794cd00a543bb37a 100644
+--- a/src/cloudflare/access-application.ts
++++ b/src/cloudflare/access-application.ts
+@@ -447,7 +447,7 @@ function isAccessDuplicateNameError(err: unknown): boolean {
+     return (
+       Array.isArray(data) &&
+       data.some(
+-        (e) => "message" in e && /already exists/i.test(String(e.message)),
++        (e) => "message" in e && /already[ _]exists/i.test(String(e.message)),
+       )
+     );
+   }
+diff --git a/src/cloudflare/access-group.ts b/src/cloudflare/access-group.ts
+index 9a53558c50136594bce94538bda632e70f11835e..6d912dd3a477ef69c78354481beb84bac15965c9 100644
+--- a/src/cloudflare/access-group.ts
++++ b/src/cloudflare/access-group.ts
+@@ -228,7 +228,7 @@ function isAccessDuplicateNameError(err: unknown): boolean {
+     return (
+       Array.isArray(data) &&
+       data.some(
+-        (e) => "message" in e && /already exists/i.test(String(e.message)),
++        (e) => "message" in e && /already[ _]exists/i.test(String(e.message)),
+       )
+     );
+   }
+diff --git a/src/cloudflare/access-identity-provider.ts b/src/cloudflare/access-identity-provider.ts
+index 017d8efbea63c863b6799fc0f8e4982b4f3395fb..94e4bf91599caa4205857d24321a118691c9f91a 100644
+--- a/src/cloudflare/access-identity-provider.ts
++++ b/src/cloudflare/access-identity-provider.ts
+@@ -526,7 +526,7 @@ function isAccessDuplicateNameError(err: unknown): boolean {
+     return (
+       Array.isArray(data) &&
+       data.some(
+-        (e) => "message" in e && /already exists/i.test(String(e.message)),
++        (e) => "message" in e && /already[ _]exists/i.test(String(e.message)),
+       )
+     );
+   }
+diff --git a/src/cloudflare/access-policy.ts b/src/cloudflare/access-policy.ts
+index 1ec2351f386ee2f17c3c980d676f04de8cc2cb15..9ee52d910f416df9ba07aba058a81f6e47a51a32 100644
+--- a/src/cloudflare/access-policy.ts
++++ b/src/cloudflare/access-policy.ts
+@@ -349,7 +349,7 @@ function isAccessDuplicateNameError(err: unknown): boolean {
+     return (
+       Array.isArray(data) &&
+       data.some(
+-        (e) => "message" in e && /already exists/i.test(String(e.message)),
++        (e) => "message" in e && /already[ _]exists/i.test(String(e.message)),
+       )
+     );
+   }
+diff --git a/src/cloudflare/access-service-token.ts b/src/cloudflare/access-service-token.ts
+index ba07d28b549b1831c7ea374ea1c45456e63be4c1..8edcd03afd3412b69a3b2ab47ac564fb137fcd4b 100644
+--- a/src/cloudflare/access-service-token.ts
++++ b/src/cloudflare/access-service-token.ts
+@@ -204,7 +204,7 @@ function isAccessDuplicateNameError(err: unknown): boolean {
+     if (
+       Array.isArray(data) &&
+       data.some(
+-        (e) => "message" in e && /already exists/i.test(String(e.message)),
++        (e) => "message" in e && /already[ _]exists/i.test(String(e.message)),
+       )
+     ) {
+       return true;
